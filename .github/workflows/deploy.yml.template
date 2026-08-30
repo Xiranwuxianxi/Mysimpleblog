@@ -23,8 +23,8 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          # 指定 Node.js 版本为 22
-          node-version: 22
+          # 指定 Node.js 版本为 24
+          node-version: 24
           # 启用 npm 依赖缓存，加快后续构建速度
           cache: 'npm'
 
