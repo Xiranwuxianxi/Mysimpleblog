@@ -118,6 +118,4 @@ npm run build
    - `SSH_PRIVATE_KEY`：SSH 私钥
 
 3. 根据实际情况修改 `.github/workflows/deploy.yml` 中的 `TARGET`。
-4. 每次 push 到 `main` 分支时会自动构建并部署。
-
-> 注意：`.github/workflows/deploy.yml` 已加入 `.gitignore`，不会随仓库提交，避免泄露服务器信息。
+4. 每次 push 到 `main` 分支时会自动构建并部署。 
