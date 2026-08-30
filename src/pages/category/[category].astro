@@ -1,0 +1,139 @@
+---
+import BaseLayout
+  from "../../layouts/BaseLayout.astro";
+
+import {
+  getCollection
+} from "astro:content";
+
+
+export async function getStaticPaths() {
+
+  const posts =
+    (await getCollection("blog"))
+      .filter(
+        (post) =>
+          !post.data.draft
+      );
+
+
+  const categories = [
+    ...new Set(
+      posts.map(
+        (post) =>
+          post.data.category
+      )
+    )
+  ];
+
+
+  return categories.map(
+    (category) => ({
+
+      params: {
+        category
+      },
+
+      props: {
+
+        category,
+
+        posts:
+          posts.filter(
+            (post) =>
+              post.data.category
+              === category
+          )
+
+      }
+
+    })
+  );
+}
+
+
+const {
+  category,
+  posts
+} = Astro.props;
+---
+
+<BaseLayout
+  title={`${category} · Avero`}
+>
+
+<h1>
+
+  {category}
+
+</h1>
+
+
+<p>
+
+  共 {posts.length} 篇文章
+
+</p>
+
+
+<div class="posts">
+
+{
+  posts.map((post) => (
+
+    <article>
+
+      <h2>
+
+        <a href={`${import.meta.env.BASE_URL}blog/${post.id}/`}>
+
+          {post.data.title}
+
+        </a>
+
+      </h2>
+
+
+      <p>
+
+        {post.data.description}
+
+      </p>
+
+    </article>
+
+  ))
+}
+
+</div>
+
+
+<style>
+
+.posts {
+  display: grid;
+
+  gap: 20px;
+}
+
+article {
+  padding: 24px;
+
+  background: var(--card-bg);
+
+  border-radius: 14px;
+
+  border: 1px solid var(--border);
+}
+
+article h2 {
+  margin-top: 0;
+}
+
+article p {
+  color: var(--muted);
+}
+
+</style>
+
+</BaseLayout>

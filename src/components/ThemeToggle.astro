@@ -1,0 +1,200 @@
+---
+const themes = [
+  { id: "light", label: "浅色", color: "#ffffff" },
+  { id: "warm", label: "暖黄", color: "#fff8e7" },
+  { id: "dark", label: "暗黑", color: "#0a0a0a" },
+  { id: "sakura", label: "樱粉", color: "#ffebf0" },
+  { id: "midnight", label: "午夜", color: "#1e293b" },
+];
+---
+
+<div class="theme-toggle" aria-label="主题切换">
+  <button
+    class="theme-toggle__current"
+    type="button"
+    title="当前主题"
+    aria-label="当前主题"
+  />
+
+  <div class="theme-toggle__options">
+    {
+      themes.map((t) => (
+        <button
+          class="theme-toggle__btn"
+          type="button"
+          data-theme={t.id}
+          data-color={t.color}
+          title={t.label}
+          aria-label={`切换到${t.label}主题`}
+          style={`background-color: ${t.color};`}
+        />
+      ))
+    }
+    <button
+      class="theme-toggle__hide"
+      type="button"
+      title="隐藏主题切换"
+      aria-label="隐藏主题切换"
+    >
+      ×
+    </button>
+  </div>
+
+  <button
+    class="theme-toggle__reveal"
+    type="button"
+    title="显示主题切换"
+    aria-label="显示主题切换"
+  />
+</div>
+
+<script>
+  const themes = ["light", "warm", "dark", "sakura", "midnight"];
+  const defaultTheme = "light";
+  const storageKey = "avero-theme";
+  const hiddenKey = "avero-theme-hidden";
+
+  const toggle = document.querySelector(".theme-toggle");
+  const currentBtn = document.querySelector(
+    ".theme-toggle__current"
+  ) as HTMLButtonElement;
+  const hideBtn = document.querySelector(
+    ".theme-toggle__hide"
+  ) as HTMLButtonElement;
+  const revealBtn = document.querySelector(
+    ".theme-toggle__reveal"
+  ) as HTMLButtonElement;
+
+  function applyTheme(theme: string) {
+    if (!themes.includes(theme)) return;
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem(storageKey, theme);
+    updateCurrentColor();
+  }
+
+  function updateCurrentColor() {
+    const active =
+      document.documentElement.getAttribute("data-theme") || defaultTheme;
+    const btn = document.querySelector(
+      `.theme-toggle__btn[data-theme="${active}"]`
+    ) as HTMLElement | null;
+    if (currentBtn && btn) {
+      currentBtn.style.backgroundColor = btn.dataset.color || "";
+    }
+  }
+
+  document.querySelectorAll(".theme-toggle__btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      applyTheme((btn as HTMLElement).dataset.theme || defaultTheme);
+    });
+  });
+
+  hideBtn?.addEventListener("click", () => {
+    toggle?.classList.add("theme-toggle--hidden");
+    localStorage.setItem(hiddenKey, "true");
+  });
+
+  revealBtn?.addEventListener("click", () => {
+    toggle?.classList.remove("theme-toggle--hidden");
+    localStorage.setItem(hiddenKey, "false");
+  });
+
+  // Initialize
+  const saved = localStorage.getItem(storageKey) || defaultTheme;
+  applyTheme(saved);
+
+  if (localStorage.getItem(hiddenKey) === "true") {
+    toggle?.classList.add("theme-toggle--hidden");
+  }
+</script>
+
+<style>
+  .theme-toggle {
+    position: fixed;
+    top: 86px;
+    left: 20px;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .theme-toggle__options {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    opacity: 0;
+    transform: translateX(-10px);
+    pointer-events: none;
+    transition:
+      opacity 0.25s ease,
+      transform 0.25s ease;
+  }
+
+  .theme-toggle:hover .theme-toggle__options,
+  .theme-toggle:focus-within .theme-toggle__options {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+  }
+
+  .theme-toggle__btn,
+  .theme-toggle__current,
+  .theme-toggle__hide,
+  .theme-toggle__reveal {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    padding: 0;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+  }
+
+  .theme-toggle__current {
+    border-color: var(--text);
+    background-color: var(--card-bg);
+  }
+
+  .theme-toggle__btn:hover,
+  .theme-toggle__current:hover,
+  .theme-toggle__reveal:hover {
+    transform: scale(1.15);
+  }
+
+  .theme-toggle__hide {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--card-bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1;
+  }
+
+  .theme-toggle__hide:hover {
+    transform: scale(1.1);
+  }
+
+  .theme-toggle__reveal {
+    display: none;
+    background: var(--card-bg);
+  }
+
+  .theme-toggle--hidden .theme-toggle__options,
+  .theme-toggle--hidden .theme-toggle__current {
+    display: none;
+  }
+
+  .theme-toggle--hidden .theme-toggle__reveal {
+    display: block;
+  }
+
+  @media (max-width: 640px) {
+    .theme-toggle {
+      top: 78px;
+      left: 14px;
+    }
+  }
+</style>

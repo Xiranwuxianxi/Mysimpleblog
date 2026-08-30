@@ -1,0 +1,308 @@
+---
+import { getCollection } from "astro:content";
+import ThemeToggle from "../components/ThemeToggle.astro";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = "记录技术、AI、投资、成长与生活。",
+} = Astro.props;
+
+const posts = (await getCollection("blog"))
+  .filter((post) => !post.data.draft);
+
+const categories = [
+  ...new Set(
+    posts.map((post) => post.data.category)
+  )
+].sort();
+---
+
+<!doctype html>
+
+<html lang="zh-CN">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width"
+  />
+
+  <meta
+    name="description"
+    content={description}
+  />
+
+  <title>{title}</title>
+
+  <script is:inline>
+    (function () {
+      const saved = localStorage.getItem("avero-theme");
+      const theme = ["light", "warm", "dark", "sakura", "midnight"].includes(saved)
+        ? saved
+        : "light";
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+
+</head>
+
+<body>
+
+<header>
+
+  <nav>
+
+    <a class="logo" href={import.meta.env.BASE_URL}>
+      Xiranya
+
+    </a>
+
+    <div>
+
+      <a href={import.meta.env.BASE_URL}>文章</a>
+
+      {
+        categories.map((category) => (
+          <a
+            href={`${import.meta.env.BASE_URL}category/${encodeURIComponent(category)}/`}
+          >
+            {category}
+          </a>
+        ))
+      }
+
+    </div>
+
+  </nav>
+
+</header>
+
+
+<main>
+
+  <slot />
+
+</main>
+
+
+<footer>
+
+  <p>
+    © 2026 Avero · Aspire & Evolve
+  </p>
+
+</footer>
+
+<ThemeToggle />
+
+
+<style is:global>
+
+:root,
+[data-theme="light"] {
+  --bg: #fafafa;
+  --text: #202124;
+  --header-bg: #ffffff;
+  --border: #eeeeee;
+  --card-bg: #ffffff;
+  --muted: #666666;
+  --meta: #777777;
+  --category: #555555;
+  --link: inherit;
+  --code-bg: #1e1e1e;
+  --code-text: #ffffff;
+  --blockquote-border: #444444;
+}
+
+[data-theme="warm"] {
+  --bg: #fffdf5;
+  --text: #2c2416;
+  --header-bg: #fff8e7;
+  --border: #f0e6d2;
+  --card-bg: #fff8e7;
+  --muted: #6b5b45;
+  --meta: #8a7a60;
+  --category: #5a4a35;
+  --link: inherit;
+  --code-bg: #2c2416;
+  --code-text: #fff8e7;
+  --blockquote-border: #8a7a60;
+}
+
+[data-theme="dark"] {
+  --bg: #0a0a0a;
+  --text: #39ff14;
+  --header-bg: #111111;
+  --border: #222222;
+  --card-bg: #111111;
+  --muted: #00cc33;
+  --meta: #00aa2a;
+  --category: #00ff41;
+  --link: #39ff14;
+  --code-bg: #0d0d0d;
+  --code-text: #39ff14;
+  --blockquote-border: #39ff14;
+}
+
+[data-theme="sakura"] {
+  --bg: #fff5f7;
+  --text: #5c3a4a;
+  --header-bg: #ffebf0;
+  --border: #f5d5de;
+  --card-bg: #ffebf0;
+  --muted: #8a5a6a;
+  --meta: #a07080;
+  --category: #7a4a5a;
+  --link: inherit;
+  --code-bg: #2d1a20;
+  --code-text: #ffb7c5;
+  --blockquote-border: #d48aa0;
+}
+
+[data-theme="midnight"] {
+  --bg: #0f172a;
+  --text: #94a3b8;
+  --header-bg: #1e293b;
+  --border: #334155;
+  --card-bg: #1e293b;
+  --muted: #64748b;
+  --meta: #64748b;
+  --category: #38bdf8;
+  --link: #38bdf8;
+  --code-bg: #020617;
+  --code-text: #e2e8f0;
+  --blockquote-border: #38bdf8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+
+  background: var(--bg);
+  color: var(--text);
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+header {
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--border);
+}
+
+nav {
+  max-width: 900px;
+
+  margin: auto;
+
+  padding: 20px;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+}
+
+nav div {
+  display: flex;
+
+  gap: 24px;
+}
+
+.logo {
+  font-size: 24px;
+
+  font-weight: 800;
+}
+
+main {
+  max-width: 900px;
+
+  margin: auto;
+
+  padding: 50px 20px;
+}
+
+footer {
+  max-width: 900px;
+
+  margin: auto;
+
+  padding: 40px 20px;
+
+  color: var(--meta);
+}
+
+h1 {
+  font-size: clamp(32px, 5vw, 48px);
+
+  line-height: 1.2;
+}
+
+h2 {
+  margin-top: 40px;
+}
+
+p {
+  line-height: 1.8;
+}
+
+article img {
+  max-width: 100%;
+
+  border-radius: 12px;
+}
+
+article pre {
+  overflow-x: auto;
+
+  padding: 20px;
+
+  border-radius: 12px;
+
+  background: var(--code-bg);
+  color: var(--code-text);
+}
+
+article code {
+  font-family: Consolas, monospace;
+}
+
+blockquote {
+  margin-left: 0;
+
+  padding-left: 20px;
+
+  border-left: 4px solid var(--blockquote-border);
+  color: var(--muted);
+}
+
+</style>
+
+</body>
+
+</html>

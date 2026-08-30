@@ -1,17 +1,196 @@
 ---
+import BaseLayout from "../layouts/BaseLayout.astro";
 
+import { getCollection } from "astro:content";
+
+
+const posts = (await getCollection("blog"))
+
+  .filter((post) => !post.data.draft)
+
+  .sort(
+    (a, b) =>
+      b.data.pubDate.valueOf()
+      -
+      a.data.pubDate.valueOf()
+  );
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+  title="xiranya · 个人博客"
+  description="记录 AI、技术、投资、成长与生活。"
+>
+
+<section class="hero">
+
+  <h1>
+    思考、创造、持续进化。
+  </h1>
+
+  <p>
+    AI · 技术 · 投资 · 成长 · 生活
+  </p>
+
+</section>
+
+
+<section>
+
+  <h2>
+    最新文章
+  </h2>
+
+
+  <div class="posts">
+
+    {
+      posts.map((post) => (
+
+        <article class="card">
+
+          <div class="meta">
+
+            <a
+              href={`${import.meta.env.BASE_URL}category/${encodeURIComponent(
+                post.data.category
+              )}/`}
+            >
+
+              {post.data.category}
+
+            </a>
+
+            <span>
+
+              {post.data.pubDate.toLocaleDateString(
+                "zh-CN"
+              )}
+
+            </span>
+
+          </div>
+
+
+          <h3>
+
+            <a href={`${import.meta.env.BASE_URL}blog/${post.id}/`}>
+
+              {post.data.title}
+
+            </a>
+
+          </h3>
+
+
+          <p>
+
+            {post.data.description}
+
+          </p>
+
+
+          <div class="tags">
+
+            {
+              post.data.tags.map((tag) => (
+
+                <a
+                  href={`${import.meta.env.BASE_URL}tag/${encodeURIComponent(
+                    tag
+                  )}/`}
+                >
+
+                  #{tag}
+
+                </a>
+
+              ))
+            }
+
+          </div>
+
+        </article>
+
+      ))
+    }
+
+  </div>
+
+</section>
+
+
+<style>
+
+.hero {
+  padding: 60px 0;
+}
+
+.hero p {
+  font-size: 18px;
+
+  color: var(--muted);
+}
+
+.posts {
+  display: grid;
+
+  gap: 20px;
+}
+
+.card {
+  padding: 28px;
+
+  background: var(--card-bg);
+
+  border: 1px solid var(--border);
+
+  border-radius: 16px;
+
+  transition: 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 8px 30px
+    rgba(0, 0, 0, 0.06);
+}
+
+.card h3 {
+  margin: 12px 0;
+
+  font-size: 24px;
+}
+
+.card p {
+  color: var(--muted);
+}
+
+.meta {
+  display: flex;
+
+  gap: 16px;
+
+  font-size: 14px;
+
+  color: var(--meta);
+}
+
+.tags {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  margin-top: 18px;
+
+  font-size: 14px;
+
+  color: var(--muted);
+}
+
+</style>
+
+</BaseLayout>

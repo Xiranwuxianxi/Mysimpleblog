@@ -1,0 +1,185 @@
+---
+import BaseLayout
+  from "../../layouts/BaseLayout.astro";
+
+import {
+  getCollection,
+  render
+} from "astro:content";
+
+
+export async function getStaticPaths() {
+
+  const posts =
+    await getCollection("blog");
+
+
+  return posts
+
+    .filter(
+      (post) =>
+        !post.data.draft
+    )
+
+    .map((post) => ({
+
+      params: {
+        id: post.id
+      },
+
+      props: {
+        post
+      }
+
+    }));
+
+}
+
+
+const {
+  post
+} = Astro.props;
+
+
+const {
+  Content
+} = await render(post);
+---
+
+<BaseLayout
+  title={`${post.data.title} · Avero`}
+  description={post.data.description}
+>
+
+<article>
+
+  <header class="article-header">
+
+    <h1>
+
+      {post.data.title}
+
+    </h1>
+
+
+    <p class="description">
+
+      {post.data.description}
+
+    </p>
+
+
+    <div class="meta">
+
+      <a
+        class="category"
+        href={`${import.meta.env.BASE_URL}category/${encodeURIComponent(
+          post.data.category
+        )}/`}
+      >
+
+        {post.data.category}
+
+      </a>
+
+      <span>·</span>
+
+      <span>
+
+        {
+          post.data.pubDate
+            .toLocaleDateString(
+              "zh-CN"
+            )
+        }
+
+      </span>
+
+    </div>
+
+
+    <div class="tags">
+
+      {
+        post.data.tags.map(
+          (tag) => (
+
+            <a
+              href={`${import.meta.env.BASE_URL}tag/${encodeURIComponent(
+                tag
+              )}/`}
+            >
+
+              #{tag}
+
+            </a>
+
+          )
+        )
+      }
+
+    </div>
+
+  </header>
+
+
+  <div class="content">
+
+    <Content />
+
+  </div>
+
+</article>
+
+
+<style>
+
+.article-header {
+  margin-bottom: 50px;
+}
+
+.description {
+  font-size: 20px;
+
+  color: var(--muted);
+}
+
+.meta {
+  margin: 20px 0;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  color: var(--meta);
+}
+
+.category {
+  font-weight: 600;
+
+  color: var(--category);
+}
+
+.tags {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 12px;
+}
+
+.tags a {
+  color: var(--muted);
+}
+
+.content {
+  font-size: 17px;
+
+  line-height: 1.8;
+}
+
+</style>
+
+</BaseLayout>
