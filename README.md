@@ -2,7 +2,7 @@
 
 基于 [Astro](https://astro.build) 构建的静态个人博客，使用 Astro 7 的 Content Layer API 管理文章。
 
-> 当前站点部署在 `/myblogs` 二级目录下，所有内部链接会自动带上该前缀。
+> 当前站点部署在 `/myblogs` 二级目录下，所有内部链接会自动带上该前缀
 
 ## 技术栈
 
