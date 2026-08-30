@@ -23,8 +23,8 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 
-# CI/CD real config (only template is committed)
-.github/workflows/deploy.yml
+# # CI/CD real config (only template is committed)
+# .github/workflows/deploy.yml
 
 # local deploy secrets
 *.pem

@@ -136,47 +136,74 @@ const {
 
 .article-header {
   margin-bottom: 50px;
+  padding: 40px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+}
+
+.article-header h1 {
+  margin: 0 0 20px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
 }
 
 .description {
-  font-size: 20px;
-
+  font-size: 22px;
+  line-height: 1.6;
   color: var(--muted);
+  margin: 0 0 28px;
+  max-width: 720px;
 }
 
 .meta {
-  margin: 20px 0;
-
+  margin: 0 0 24px;
   display: flex;
-
   align-items: center;
-
-  gap: 10px;
-
+  gap: 12px;
+  font-size: 14px;
   color: var(--meta);
+}
+
+.meta span {
+  opacity: 0.6;
 }
 
 .category {
   font-weight: 600;
-
   color: var(--category);
+  transition: opacity 0.2s ease;
+}
+
+.category:hover {
+  opacity: 0.75;
 }
 
 .tags {
   display: flex;
-
   flex-wrap: wrap;
-
-  gap: 12px;
+  gap: 10px;
 }
 
 .tags a {
   color: var(--muted);
+  font-size: 14px;
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card-bg);
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.tags a:hover {
+  border-color: var(--text);
+  color: var(--text);
 }
 
 .content {
   font-size: 17px;
-
   line-height: 1.8;
 }
 

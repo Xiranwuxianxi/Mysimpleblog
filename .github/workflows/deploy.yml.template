@@ -1,36 +1,66 @@
-name: Deploy to Server
+# 工作流名称：部署到服务器
+name: blogweb Deploy to Server
 
+# 触发条件：当推送到 main 分支时自动执行
 on:
   push:
     branches: [main]
 
+# 定义任务
 jobs:
+  # 任务名称：构建并部署
   build-and-deploy:
+    # 运行环境：使用最新版本的 Ubuntu
     runs-on: ubuntu-latest
 
+    # 执行步骤
     steps:
+      # 步骤1：检出代码仓库
       - name: Checkout
         uses: actions/checkout@v4
 
+      # 步骤2：配置 Node.js 运行环境
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          # 指定 Node.js 版本为 24
+          node-version: 24
+          # 启用 npm 依赖缓存，加快后续构建速度
           cache: 'npm'
 
+      # 步骤3：安装项目依赖
       - name: Install dependencies
+        # 使用 npm ci 命令，严格按 package-lock.json 安装，适合 CI 环境
         run: npm ci
 
+      # 步骤4：构建项目
       - name: Build site
+        # 执行构建脚本，通常会将源码编译为静态文件到 dist/ 目录
         run: npm run build
 
+      # 步骤5：通过 SSH 部署到远程服务器
       - name: Deploy to server
         uses: easingthemes/ssh-deploy@main
         env:
+          # SSH 私钥：用于免密登录服务器，存储在 GitHub Secrets 中
           SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          # 远程服务器地址（IP 或域名）
           REMOTE_HOST: ${{ secrets.REMOTE_HOST }}
+          # 远程服务器的登录用户名
           REMOTE_USER: ${{ secrets.REMOTE_USER }}
+          # 本地要上传的目录：构建产物所在的 dist/ 文件夹
           SOURCE: 'dist/'
           # 服务器上存放 dist 内容的目录，部署后通过 http://你的域名/myblogs/ 访问
           TARGET: '/var/www/myblogs'
+          # rsync 同步参数：
+          # -r 递归复制目录
+          # -l 复制符号链接
+          # -g 保留组信息
+          # -o 保留所有者信息
+          # -D 保留设备文件和特殊文件
+          # -z 传输时压缩数据
+          # -v 显示详细输出
+          # -c 基于校验和而非时间戳来判断文件是否变更
+          # -i 输出文件变更摘要
+          # --delete 删除目标目录中源目录没有的文件（保持完全同步）
           ARGS: '-rlgoDzvc -i --delete'
