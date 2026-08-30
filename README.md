@@ -9,7 +9,6 @@
 - [Astro](https://astro.build) 7.x
 - TypeScript
 - Markdown 内容集合
--
 
 ## 项目结构
 
