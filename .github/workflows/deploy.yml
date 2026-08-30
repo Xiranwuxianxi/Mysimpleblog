@@ -30,7 +30,8 @@ jobs:
           SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
           REMOTE_HOST: ${{ secrets.REMOTE_HOST }}
           REMOTE_USER: ${{ secrets.REMOTE_USER }}
+          REMOTE_PORT: ${{ secrets.REMOTE_PORT }}
           SOURCE: "dist/"
           # 服务器上存放 dist 内容的目录，部署后通过 http://你的域名/myblogs/ 访问
-          TARGET: "/var/www/myblogs"
+          TARGET: "/opt/1panel/www/sites/xiranyacn/index/myblogs"
           ARGS: "-rlgoDzvc -i"
