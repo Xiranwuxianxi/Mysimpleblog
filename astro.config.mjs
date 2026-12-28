@@ -35,6 +35,7 @@ function remarkBasePath() {
 
 // https://astro.build/config
 export default defineConfig({
+  site: 'https://xiranya.cn',
   base,
   trailingSlash: 'always',
   markdown: {
